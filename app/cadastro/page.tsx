@@ -70,7 +70,7 @@ export default function Cadastro() {
                     const mensagem = error.response.data.message;
                     toast.error(Array.isArray(mensagem) ? mensagem[0] : mensagem ?? "Dados inválidos.");
                 } else if (error.response.status === 409) {
-                    toast.error("Email ou username já cadastrado.");
+                    toast.error(error.response.data.message ?? "E-mail ou username já cadastrado.");
                 } else {
                     toast.error("Ocorreu um erro. Tente novamente");
                 }
