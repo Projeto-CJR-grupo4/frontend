@@ -3,6 +3,7 @@
 import { useState } from "react";
 import FiltroLojas from "./FiltroLojas";
 import LojaCard from "./LojaCard";
+import Link from "next/link";
 
 type Loja = {
     id: number;
@@ -56,9 +57,12 @@ export default function SecaoLojas({
                         />
                     </div>
 
-                    <span className="shrink-0 text-sm font-medium text-[#6A38F3]">
+                    <Link 
+                        href={`/lojas`}
+                        className="shrink-0 text-sm font-medium text-[#6A38F3]"
+                    >
                         ver mais
-                    </span>
+                    </Link>
 
                 </div>
 
