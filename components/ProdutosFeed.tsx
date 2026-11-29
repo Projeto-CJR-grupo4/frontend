@@ -3,6 +3,8 @@ import SecaoProdutos from "@/components/SecaoProdutos";
 import { useEffect, useState } from "react";
 import { apiClient } from "@/lib/axios";
 
+const LIMITE_POR_SECAO = 15;
+
 type Produto = {
     id: number;
     name: string;
@@ -24,18 +26,27 @@ type Produto = {
         name: string;
     };
 };
+
 type ProdutosFeedProps = {
     pesquisa: string;
 };
+
+function normalizar(texto: string) {
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
 export default function ProdutosFeed({ pesquisa }: ProdutosFeedProps) {
     const [produtos, setProdutos] = useState<Produto[]>([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState(false);
+
     useEffect(() => {
         async function buscarProdutos() {
             try {
                 const resposta = await apiClient.get<Produto[]>("/produtos");
-
                 setProdutos(resposta.data);
             } catch (erro) {
                 console.error("Erro ao buscar produtos:", erro);
@@ -47,12 +58,19 @@ export default function ProdutosFeed({ pesquisa }: ProdutosFeedProps) {
 
         buscarProdutos();
     }, []);
+
+    const termo = normalizar(pesquisa.trim());
+
     const produtosFiltrados = produtos.filter((produto) =>
-        produto.name.toLowerCase().includes(pesquisa.trim().toLowerCase())
+        normalizar(produto.name).includes(termo) ||
+        normalizar(produto.store.name).includes(termo) ||
+        normalizar(produto.category.name).includes(termo)
     );
+
     const idsCategorias = [
         ...new Set(produtosFiltrados.map((produto) => produto.category.id))
     ];
+
     if (carregando) {
         return (
             <p className="mx-auto max-w-360 px-6 pt-16 text-black lg:px-18">
@@ -68,11 +86,14 @@ export default function ProdutosFeed({ pesquisa }: ProdutosFeedProps) {
             </p>
         );
     }
+
     return (
         <>
-            {pesquisa.trim() !== "" && produtosFiltrados.length === 0 && (
+            {produtosFiltrados.length === 0 && (
                 <p className="mx-auto max-w-360 px-6 pt-16 text-black lg:px-18">
-                    Nenhum produto encontrado.
+                    {termo === ""
+                        ? "Nenhum produto cadastrado."
+                        : "Nenhum produto encontrado."}
                 </p>
             )}
 
@@ -83,17 +104,21 @@ export default function ProdutosFeed({ pesquisa }: ProdutosFeedProps) {
 
                 const nomeCategoria = produtosDaCategoria[0].category.name;
 
-                const produtosFormatados = produtosDaCategoria.map((produto) => ({
-                    id: produto.id,
-                    name: produto.name,
-                    image_url: produto.images[0]?.image_url ?? null,
-                    logo_url: produto.store.logo_url,
-                    price: produto.price,
-                    stock: produto.stock
-                }));
+                const produtosFormatados = produtosDaCategoria
+                    .slice(0, LIMITE_POR_SECAO)
+                    .map((produto) => ({
+                        id: produto.id,
+                        name: produto.name,
+                        image_url: produto.images[0]?.image_url ?? null,
+                        logo_url: produto.store.logo_url,
+                        price: produto.price,
+                        stock: produto.stock
+                    }));
+
                 return (
                     <SecaoProdutos
                         key={idCategoria}
+                        categoriaId={idCategoria}
                         categoria={nomeCategoria}
                         produtos={produtosFormatados}
                     />
