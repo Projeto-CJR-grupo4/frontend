@@ -33,10 +33,11 @@ export default function ModalAvaliacao({
 
     const editando = avaliacao != null;
     const ocupado = enviando || deletando;
+    const notaInvalida = type !== "loja" && nota === 0;
     const placeholder = type === "loja" ? "Avaliação da loja" : "Avaliação do produto";
 
     async function enviarAvaliacao() {
-        if (nota === 0 || ocupado) return;
+        if (ocupado || notaInvalida) return;
         if (!avaliacao && lojaId == null) return;
 
         setEnviando(true);
@@ -103,16 +104,17 @@ export default function ModalAvaliacao({
                         <button
                             key={valor}
                             type="button"
-                            onClick={() => setNota(valor)}
+                            onClick={() => setNota(nota === 1 && valor === 1 ? 0 : valor)}
                             aria-label={`Avaliar com ${valor} estrelas`}
                             aria-pressed={nota === valor}
                             className="cursor-pointer text-[#6A38F3]"
                         >
                             <Star
                                 strokeWidth={1}
-                                className={`h-9 w-9 md:h-16 md:w-16 ${valor <= nota
-                                    ? "fill-[#6A38F3]"
-                                    : "fill-transparent"
+                                className={`h-9 w-9 md:h-16 md:w-16 
+                                    ${valor <= nota
+                                        ? "fill-[#6A38F3]"
+                                        : "fill-transparent"
                                     }`}
                             />
                         </button>
@@ -142,7 +144,7 @@ export default function ModalAvaliacao({
                     <button
                         type="button"
                         onClick={enviarAvaliacao}
-                        disabled={nota === 0 || ocupado}
+                        disabled={ocupado || notaInvalida}
                         className="h-12 w-full max-w-[480px] cursor-pointer rounded-full bg-[#6A38F3] text-lg text-white shadow-md hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {editando
