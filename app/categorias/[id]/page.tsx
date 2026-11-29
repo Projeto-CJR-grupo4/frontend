@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import ProdutoCard from "@/components/ProdutoCard";
 import Paginacao from "@/components/Paginacao";
 import { apiClient } from "@/lib/axios";
+import { media } from "@/lib/loja";
 
 type Categoria = {
     id: number;
@@ -23,6 +24,7 @@ type ProdutoDaCategoria = {
     images: { image_url: string }[];
     store: { logo_url: string | null };
     category: Categoria;
+    productRatings: { rating: number }[];
 };
 
 type Estado = 
@@ -30,18 +32,25 @@ type Estado =
     | { status: "erro" }
     | { status: "ok"; categorias: Categoria[]; produtos: ProdutoDaCategoria[] };
 
-type Ordem = "recentes" | "menor-preco" | "maior-preco" | "nome";
+type Ordem = "" | "recentes" | "menor-preco" | "maior-preco" | "nome" | "melhor-avaliados";
 
 const POR_PAGINA = 15;
 
 type Frase = { inicio: string; destaque: string; fim: string };
 const FRASES: Record<string, Frase> = {"eletrônicos": { inicio: "O universo da", destaque: "tecnologia", fim: "em um só lugar" }};
 
+function mediaAvaliacoes(produto: ProdutoDaCategoria) {
+    const notas = produto.productRatings;
+    if (notas.length === 0) return 0;
+    return notas.reduce((soma, n) => soma + n.rating, 0) / notas.length;
+}
+
 function ordenar(produtos: ProdutoDaCategoria[], ordem: Ordem) {
     const copia = [...produtos];
     if (ordem === "menor-preco") return copia.sort((a, b) => Number(a.price) - Number(b.price));
     if (ordem === "maior-preco") return copia.sort((a, b) => Number(b.price) - Number (a.price));
     if (ordem === "nome") return copia.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    if (ordem === "melhor-avaliados") return copia.sort((a, b) => mediaAvaliacoes(b) -mediaAvaliacoes(a));
     return copia.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
@@ -52,7 +61,7 @@ function ConteudoCategoria() {
     const [estado, setEstado] = useState<Estado>({ status: "carregando" });
     const [pesquisa, setPesquisa] = useState("");
     const [subSelecionadas, setSubSelecionadas] = useState<number[]>([]);
-    const [ordem, setOrdem] = useState<Ordem>("recentes");
+    const [ordem, setOrdem] = useState<Ordem>("");
     const [pagina, setPagina] = useState(1);
 
     useEffect(() => {
@@ -162,17 +171,20 @@ p.category.parent_category_id === categoria.id);
                         })}
                     </div>
 
-                    <select
-                        value={ordem}
-                        onChange={(e) => { setOrdem(e.target.value as Ordem); setPagina(1); }}
-                        aria-label="Ordenar produtos"
-                        className="h-12 w-full cursor-pointer rounded-full bg-white px-6 text-lg text-[#B496FF] outline-none focus:ring-2 focus:ring-[#6A38F3] lg:max-w-110"
-                    >
-                        <option value="recentes">ordenar por: mais recentes</option>
-                        <option value="menor-preco">menor preço</option>
-                        <option value="maior-preco">maior preço</option>
-                        <option value="nome">nome (A–Z)</option>
-                    </select>
+                    <label className="flex h-12 w-full items-center gap-2 rounded-full bg-white px-6 text-lg text-[#B496FF] focus-within:ring-2 focus-within:ring-[#6A38F3] lg:max-w-110">
+                        <select
+                            value={ordem}
+                            onChange={(e) => { setOrdem(e.target.value as Ordem); setPagina(1); }}
+                            className="h-full w-full cursor-pointer bg-tranparent text-[#6A38F3] outline-none"
+                        >
+                            <option value="" disabled hidden>ordenar por</option>
+                            <option value="recentes">mais recentes</option>
+                            <option value="menor-preco">menor preço</option>
+                            <option value="maior-preco">maior preço</option>
+                            <option value="nome">nome (A–Z)</option>
+                            <option value="melhor-avaliados">melhor avaliados</option>
+                        </select>
+                    </label>
                 </div>
 
                 {ordenados.length === 0 ? (
