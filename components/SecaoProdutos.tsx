@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ProdutoCard from "./ProdutoCard";
 
 type Produto = {
@@ -11,11 +12,13 @@ type Produto = {
 };
 
 type SecaoProdutosProps = {
+    categoriaId: number;
     categoria: string;
     produtos: Produto[];
 };
 
 export default function SecaoProdutos({
+    categoriaId,
     categoria,
     produtos
 }: SecaoProdutosProps) {
@@ -38,9 +41,12 @@ export default function SecaoProdutos({
                     </span>
                 </h2>
 
-                <span className="text-sm font-medium text-[#6A38F3]">
+                <Link
+                    href={`/produtos/categoria/${categoriaId}`}
+                    className="text-sm font-medium text-[#6A38F3] hover:underline"
+                >
                     ver mais
-                </span>
+                </Link>
 
             </div>
 
