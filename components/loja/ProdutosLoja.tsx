@@ -4,7 +4,7 @@ import ProdutoCard from "@/components/ProdutoCard";
 import Paginacao from "../Paginacao";
 import { getProductsStore, media, type ProductStore } from "@/lib/loja";
 
-const POR_PAGINA = 15;
+const POR_PAGINA = 16;
 
 function Cabecalho({ complemento }: { complemento: string }) {
     return (

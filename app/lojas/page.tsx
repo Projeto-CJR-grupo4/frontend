@@ -73,7 +73,7 @@ export default function LojasPage() {
 
             <section className="bg-black">
                 <div className="mx-auto max-w-360 px-6 pt-8 pb-14 lg:px-18">
-                    <h1 className="text-3xl font-semibold text-white lg:text-4xl">Categoria</h1>
+                    <h1 className="text-3xl font-semibold text-white lg:text-4xl">Categorias</h1>
                     <div className="mt-8 flex w-full gap-10 overflow-x-auto pb-2 [scrollbar-width:none]">
                         <CategoriasFeed />
                     </div>

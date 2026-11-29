@@ -38,9 +38,9 @@ export default function Home() {
       />
       <section className="mx-auto max-w-360 px-6 pt-4 lg:px-18">
         <h2 className="text-3xl font-semibold text-black lg:text-4xl">
-          Categoria
+          Categorias
         </h2>
-        <div className="mt-10 flex w-full max-w-330 gap-16 overflow-x-auto">
+        <div className="mt-10 flex w-full max-w-330 gap-12 overflow-x-auto">
           <CategoriasFeed />
         </div>
       </section>
