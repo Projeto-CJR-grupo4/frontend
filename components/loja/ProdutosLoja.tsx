@@ -13,7 +13,7 @@ function Cabecalho({ complemento }: { complemento: string }) {
                 <span className="text-3xl md:text-4xl">Produtos</span>{" "}
                 <span className="text-sm">{complemento}</span>
             </h2>
-            <a href="#" className="text-sm text-[#6A38F3] hover:underline">ver mais</a>
+            <a href="/produtos" className="text-sm text-[#6A38F3] hover:underline">ver mais</a>
         </div>
     );
 }
