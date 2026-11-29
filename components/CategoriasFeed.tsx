@@ -33,7 +33,7 @@ export default function CategoriasFeed() {
         buscarCategorias();
     }, []);
     if (carregando) {
-        return <p className="text-black">Carregando categorias...</p>;
+        return <p className="text-white">Carregando categorias...</p>;
     }
 
     if (erro) {
