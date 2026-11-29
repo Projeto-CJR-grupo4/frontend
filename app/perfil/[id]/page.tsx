@@ -20,6 +20,9 @@ type Categoria = {
     id: number;
     name: string;
 };
+
+const LIMITE_PRODUTOS = 10;
+
 export default function Perfil() {
     const { id } = useParams<{ id: string }>();
     const { viewer } = userViewer();
@@ -131,7 +134,7 @@ export default function Perfil() {
             <section className="px-5 py-48">
                 <div className="mb-8 flex items-center justify-between">
                     <h2 className="ml-24 text-[#000000] text-3xl font-semibold">Produtos</h2>
-                    <a href="#" className="mr-30 text-sm font-bold text-[#6A38F3] hover:underline">
+                    <a href="/produtos" className="mr-30 text-sm font-bold text-[#6A38F3] hover:underline">
                         ver mais
                     </a>
                 </div>
@@ -140,7 +143,7 @@ export default function Perfil() {
                     {products.length === 0 && (
                         <p className="text-gray-600">Nenhum produto cadastrado.</p>
                     )}
-                    {products.map((p) => {
+                    {products.slice(0, LIMITE_PRODUTOS).map((p) => {
                         const disponivel = p.stock > 0;
                         return (
                             <Link
