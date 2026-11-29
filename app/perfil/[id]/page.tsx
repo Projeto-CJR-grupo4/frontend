@@ -143,9 +143,10 @@ export default function Perfil() {
                     {products.map((p) => {
                         const disponivel = p.stock > 0;
                         return (
-                            <article
+                            <Link
                                 key={p.id}
-                                className="relative w-[182px] shrink-0 snap-start rounded-[2rem] bg-white p-4 pt-3"
+                                href={`/produtos/${p.id}`}
+                                className="relative block w-[182px] shrink-0 snap-start rounded-[2rem] bg-white p-4 pt-3 cursor-pointer"
                             >
                                 <div className="flex h-[160px] items-center justify-center">
                                     <img
@@ -174,7 +175,7 @@ export default function Perfil() {
                                 >
                                     {disponivel ? "Disponível" : "Indisponível"}
                                 </span>
-                            </article>
+                            </Link>
                         );
                     })}
                 </div>
@@ -212,24 +213,24 @@ export default function Perfil() {
                             </div>
 
                             <Link
-                            href={`/lojas/${loja.id}`}
-                            aria-label={`Ver loja ${loja.name}`}
-                            className="mr-5 shrink-0 cursor-pointer rounded-full transition hover:opacity-80 active:scale-95"
-                        >
-                            {loja.logo_url ? (
-                                <img
-                                    src={loja.logo_url}
-                                    alt={loja.name}
-                                    width={90}
-                                    height={90}
-                                    className="h-[90px] w-[90px] rounded-full object-contain scale-125"
-                                />
-                            ) : (
-                                <div className="flex h-[90px] w-[90px] items-center justify-center rounded-full bg-[#EDEDED] text-4xl font-semibold text-[#6C3BFF]">
-                                    {loja.name.charAt(0).toUpperCase()}
-                                </div>
-                            )}
-                        </Link>
+                                href={`/lojas/${loja.id}`}
+                                aria-label={`Ver loja ${loja.name}`}
+                                className="mr-5 shrink-0 cursor-pointer rounded-full transition hover:opacity-80 active:scale-95"
+                            >
+                                {loja.logo_url ? (
+                                    <img
+                                        src={loja.logo_url}
+                                        alt={loja.name}
+                                        width={90}
+                                        height={90}
+                                        className="h-[90px] w-[90px] rounded-full object-contain scale-125"
+                                    />
+                                ) : (
+                                    <div className="flex h-[90px] w-[90px] items-center justify-center rounded-full bg-[#EDEDED] text-4xl font-semibold text-[#6C3BFF]">
+                                        {loja.name.charAt(0).toUpperCase()}
+                                    </div>
+                                )}
+                            </Link>
                         </article>
                     ))}
                 </div>
@@ -292,13 +293,13 @@ export default function Perfil() {
                     categorias={categorias}
                 />
             )}
-        {ehDono && modal === 'senha' && (
-    <ModalAlterarSenha
-        onBack={() => setModal('editar')}
-        onClose={() => setModal('nenhum')}
-    />
-)}
-        
+            {ehDono && modal === 'senha' && (
+                <ModalAlterarSenha
+                    onBack={() => setModal('editar')}
+                    onClose={() => setModal('nenhum')}
+                />
+            )}
+
         </main>
     )
 }
