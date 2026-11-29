@@ -33,9 +33,10 @@ export default function ReviewsCarousel({ title, type, avatar, userName, prefix,
                 )}
 
                 {items.map((r) => (
-                    <article
+                    <Link
                         key={r.id}
-                        className="flex min-h-[180px] w-[480px] shrink-0 snap-start flex-col rounded-3xl bg-white p-6"
+                        href={`/avaliacoes/${type}/${r.id}`}
+                        className="group flex min-h-[180px] w-[480px] shrink-0 snap-start flex-col rounded-3xl bg-white p-6 cursor-pointer"
                     >
                         <div className="flex items-center justify-between gap-4">
                             <div className="flex min-w-0 items-center gap-4">
@@ -65,13 +66,12 @@ export default function ReviewsCarousel({ title, type, avatar, userName, prefix,
                             {r.comment}
                         </p>
 
-                        <Link
-                            href={`/avaliacoes/${type}/${r.id}`}
-                            className="mt-auto self-end pt-3 text-sm text-[#6A38F3] hover:underline"
+                        <span
+                            className="mt-auto self-end pt-3 text-sm text-[#6A38F3] group-hover:underline"
                         >
                             ver mais
-                        </Link>
-                    </article>
+                        </span>
+                    </Link>
                 ))}
             </div>
         </section>
