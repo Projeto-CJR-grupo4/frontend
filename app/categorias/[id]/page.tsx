@@ -6,7 +6,6 @@ import Navbar from "@/components/Navbar";
 import ProdutoCard from "@/components/ProdutoCard";
 import Paginacao from "@/components/Paginacao";
 import { apiClient } from "@/lib/axios";
-import { media } from "@/lib/loja";
 
 type Categoria = {
     id: number;

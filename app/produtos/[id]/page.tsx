@@ -8,7 +8,10 @@ import { apiClient } from "@/lib/axios";
 import Image from "next/image";
 import ProdutosMesmaLoja from "@/components/ProdutosMesmaLoja";
 import ModalProduto from "@/components/loja/ModalProduto";
+import ModalAvaliacao from "@/components/loja/ModalAvaliacao";
+import AvaliacoesProduto from "@/components/loja/AvaliacoesProduto";
 import axios from "axios";
+
 type Produto = {
     id: number;
     category_id: number;
@@ -46,6 +49,7 @@ function ConteudoProduto() {
     const [erro, setErro] = useState(false);
     const [imagemSelecionada, setImagemSelecionada] = useState(0);
     const [modalEditarAberto, setModalEditarAberto] = useState(false);
+    const [modalAvaliarAberto, setModalAvaliarAberto] = useState(false);
 
     useEffect(() => {
         let cancelado = false;
@@ -83,9 +87,13 @@ function ConteudoProduto() {
     const notaMedia = quantidadeAvaliacoes > 0
         ? avaliacoes.reduce((soma, avaliacao) => soma + avaliacao.rating, 0) / quantidadeAvaliacoes
         : 0;
+
     const ehDono = produto !== null &&
         viewer !== null &&
         viewer.id === produto.store.user_id;
+    
+    const podeAvaliar = viewer !== null && !ehDono;
+
     async function atualizarAposSalvar() {
         if (!produto) return;
 
@@ -241,10 +249,23 @@ function ConteudoProduto() {
                                     <p className="mt-3 whitespace-pre-line text-sm">
                                         {produto.description ?? "Sem descrição"}
                                     </p>
+                                    {podeAvaliar && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setModalAvaliarAberto(true)}
+                                            className="mt-8 w-full max-w-md cursor-pointer rounded-full bg-[#6A38F3] py-3 text-xl text-white hover:brightness-110"
+                                            >
+                                            Avaliar produto
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         </div>
-
+                        
+                        <AvaliacoesProduto
+                            produtoId={produto.id}
+                            atualizacao={quantidadeAvaliacoes}
+                        />
                         <ProdutosMesmaLoja
                             lojaId={produto.store.id}
                             produtoAtualId={produto.id}
@@ -257,6 +278,15 @@ function ConteudoProduto() {
                                 categoriaLojaId={produto.store.category_id}
                                 produto={produto}
                                 onClose={() => setModalEditarAberto(false)}
+                                onSalvo={atualizarAposSalvar}
+                            />
+                        )}
+                        {podeAvaliar && modalAvaliarAberto && (
+                            <ModalAvaliacao
+                                type="produto"
+                                produtoId={produto.id}
+                                nomeLoja={produto.name}
+                                onClose={() => setModalAvaliarAberto(false)}
                                 onSalvo={atualizarAposSalvar}
                             />
                         )}

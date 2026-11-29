@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { Star } from "lucide-react";
 import Modal from "@/components/Modal";
-import { createStoreRating, mensagemDeErro } from "@/lib/loja";
+import { createStoreRating, createProductRating, mensagemDeErro } from "@/lib/loja";
 import { updateReview, deleteReview, type ReviewType } from "@/lib/reviews";
 import toast from "react-hot-toast";
 
 type ModalAvaliacaoProps = {
     lojaId?: number;
+    produtoId?: number;
     nomeLoja: string;
     onClose: () => void;
     onSalvo: () => void;
@@ -19,6 +20,7 @@ type ModalAvaliacaoProps = {
 
 export default function ModalAvaliacao({
     lojaId,
+    produtoId,
     nomeLoja,
     onClose,
     onSalvo,
@@ -38,7 +40,7 @@ export default function ModalAvaliacao({
 
     async function enviarAvaliacao() {
         if (ocupado || notaInvalida) return;
-        if (!avaliacao && lojaId == null) return;
+        if (!avaliacao && lojaId == null && produtoId == null) return;
 
         setEnviando(true);
 
@@ -50,7 +52,11 @@ export default function ModalAvaliacao({
                 });
                 toast.success("Avaliação atualizada com sucesso!");
             } else {
-                await createStoreRating(lojaId as number, nota, comentario);
+                if (type === "produto") {
+                    await createProductRating(produtoId as number, nota, comentario);
+                } else {
+                    await createStoreRating(lojaId as number, nota, comentario);
+                }
                 toast.success("Avaliação cadastrada com sucesso!");
             }
             onClose();
@@ -86,7 +92,7 @@ export default function ModalAvaliacao({
 
     return (
         <Modal
-            label={editando ? "Editar avaliação" : "Avaliar loja"}
+            label={editando ? "Editar avaliação" : type === "produto" ? "Avaliar produto" : "Avaliar loja"}
             onClose={onClose}
             tamanho="avaliacao"
         >

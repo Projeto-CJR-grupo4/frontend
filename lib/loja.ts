@@ -43,6 +43,12 @@ export async function getReviewsStore(lojaId: number) {
     const res = await apiClient.get<ReviewStore[]>("/store-ratings", {params: { storeId: lojaId}});
     return res.data;
 }
+
+export async function getReviewsProduct(produtoId: number) {
+    const res = await apiClient.get<ReviewStore[]>("/product-ratings", { params: { productId: produtoId}});
+    return res.data;
+}
+
 export async function createStoreRating(
     lojaId: number,
     nota: number,
@@ -50,6 +56,18 @@ export async function createStoreRating(
 ) {
     await apiClient.post("/store-ratings", {
         store_id: lojaId,
+        rating: nota,
+        comment: comentario
+    });
+}
+
+export async function createProductRating(
+    produtoId: number,
+    nota: number,
+    comentario: string,
+) {
+    await apiClient.post("/product-ratings", {
+        product_id: produtoId,
         rating: nota,
         comment: comentario
     });
