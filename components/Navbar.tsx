@@ -54,7 +54,7 @@ function IconeNavbar({
 }
 
 export default function Navbar({
-    rotaSacola,
+    rotaSacola = "/produtos",
     rotaLoja = "/lojas",
     isLoggedIn,
 }: NavbarProps) {
@@ -101,6 +101,7 @@ export default function Navbar({
                         icone="/bag-icon.svg"
                         descricao="Ver produtos"
                         ativo={sacolaAtiva}
+                        aoClicar={() => router.push(rotaSacola)}
                     />
                     <IconeNavbar
                         icone="/store-icon.svg"
