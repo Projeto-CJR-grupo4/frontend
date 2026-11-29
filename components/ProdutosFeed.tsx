@@ -3,7 +3,7 @@ import SecaoProdutos from "@/components/SecaoProdutos";
 import { useEffect, useState } from "react";
 import { apiClient } from "@/lib/axios";
 
-const LIMITE_POR_SECAO = 15;
+const LIMITE_POR_SECAO = 10;
 
 type Produto = {
     id: number;
