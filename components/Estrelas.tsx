@@ -18,16 +18,19 @@ export default function Estrelas({
             className="flex shrink-0 gap-1"
         >
             {[1, 2, 3, 4, 5].map((valor) => {
+                const preenchimento = Math.min(Math.max(nota - (valor - 1), 0), 1) * 100;
+
                 const estrela = (
-                    <Star
-                        key={valor}
-                        aria-hidden="true"
-                        className={`${className} ${
-                            valor <= Math.round(nota)
-                                ? "fill-[#FFE500] text-[#FFE500]"
-                                : "text-gray-500"
-                        }`}
-                    />
+                    <span key={valor} className="relative block">
+                        <Star aria-hidden="true" className={`${className} text-gray-500`} />
+                        {preenchimento > 0 && (
+                            <Star
+                                aria-hidden="true"
+                                className={`${className} absolute left-0 top-0 fill-[#FFE500] text-[#FFE500]`}
+                                style={{ clipPath: `inset(0 ${100 - preenchimento}% 0 0)` }}
+                            />
+                        )}
+                    </span>
                 );
 
                 if (!onChange) return estrela;
