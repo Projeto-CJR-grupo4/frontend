@@ -71,12 +71,17 @@ export default function SecaoLojas({
             <div className="mt-10 flex w-full gap-10 overflow-x-auto">
 
                 {lojasFiltradas.map((loja) => (
-                    <LojaCard
+                    <Link
                         key={loja.id}
-                        name={loja.name}
-                        logo_url={loja.logo_url}
-                        category={loja.category}
-                    />
+                        href={`/lojas/${loja.id}`}
+                        className="shrink-0 rounded-3xl transition hover:opacity-80 hover:scale-105 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#6A38F3]"
+                    >
+                        <LojaCard
+                            name={loja.name}
+                            logo_url={loja.logo_url}
+                            category={loja.category}
+                        />
+                    </Link>
                 ))}
 
             </div>
