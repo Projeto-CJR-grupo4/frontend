@@ -33,7 +33,7 @@ type Estado =
 
 type Ordem = "" | "recentes" | "menor-preco" | "maior-preco" | "nome" | "melhor-avaliados";
 
-const POR_PAGINA = 15;
+const POR_PAGINA = 16;
 
 type Frase = { inicio: string; destaque: string; fim: string };
 const FRASES: Record<string, Frase> = {"eletrônicos": { inicio: "O universo da", destaque: "tecnologia", fim: "em um só lugar" }};
