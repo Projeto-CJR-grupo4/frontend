@@ -122,7 +122,7 @@ export default function Login() {
             </button>
           </div>
           <p className="text-center">
-            <Link href="/esqueci-senha" className="absolute top-108 right-62 text-[#F6F3E4] hover:underline">Esqueceu a senha?</Link>
+            <Link href="/esqueci-senha" className="absolute top-108 right-66 text-[#F6F3E4] hover:underline">Esqueceu a senha?</Link>
           </p>
           <button
             type="submit"
