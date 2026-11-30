@@ -126,7 +126,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={enviando}
-            className="absolute top-120 right-33 w-100 rounded-3xl bg-[#6A38F3] py-2 font-semibold hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="absolute top-120 right-33 w-100 rounded-3xl bg-[#6A38F3] text-white py-2 font-semibold hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {enviando ? "ENTRANDO..." : "ENTRAR"}
           </button>
