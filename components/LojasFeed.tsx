@@ -16,6 +16,7 @@ type Categoria = {
     id: number;
     name: string;
     icon_url: string | null;
+    parent_category_id: number | null;
 };
 type LojasFeedProps = {
     pesquisa: string;
@@ -35,7 +36,7 @@ export default function LojasFeed({ pesquisa }: LojasFeedProps) {
                 ]);
 
                 setLojas(respostaLojas.data);
-                setCategorias(respostaCategorias.data);
+                setCategorias(respostaCategorias.data.filter((categoria) => categoria.parent_category_id === null));
 
             } catch (erro) {
                 console.error("Erro ao buscar lojas e categorias:", erro);
