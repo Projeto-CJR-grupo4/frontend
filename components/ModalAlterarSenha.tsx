@@ -22,7 +22,7 @@ type CampoSenhaProps = {
     maxLength?: number;
 };
 
-function CampoSenha({ value, onChange, placeholder, label, autoComplete, maxLength }: CampoSenhaProps) {
+export function CampoSenha({ value, onChange, placeholder, label, autoComplete, maxLength }: CampoSenhaProps) {
     const [mostrar, setMostrar] = useState(false);
 
     return (

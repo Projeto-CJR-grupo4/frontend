@@ -1,6 +1,7 @@
 "use client"
 import axios from "axios";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { apiClient } from "@/lib/axios";
@@ -121,7 +122,7 @@ export default function Login() {
             </button>
           </div>
           <p className="text-center">
-            <a href="#" className="absolute top-108 right-62 text-[#F6F3E4] hover:underline">Esqueceu sua senha?</a>
+            <Link href="/esqueci-senha" className="absolute top-108 right-62 text-[#F6F3E4] hover:underline">Esqueceu a senha?</Link>
           </p>
           <button
             type="submit"
