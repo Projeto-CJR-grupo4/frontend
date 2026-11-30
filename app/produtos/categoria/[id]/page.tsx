@@ -7,7 +7,7 @@ import ProdutoCard from "@/components/ProdutoCard";
 import Paginacao from "@/components/Paginacao";
 import { apiClient } from "@/lib/axios";
 
-const POR_PAGINA = 16;
+const POR_PAGINA = 15;
 
 type Produto = {
     id: number;
