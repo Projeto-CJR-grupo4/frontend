@@ -35,7 +35,7 @@ export default function ModalAvaliacao({
 
     const editando = avaliacao != null;
     const ocupado = enviando || deletando;
-    const notaInvalida = type !== "loja" && nota === 0;
+    const notaInvalida = type !== "loja" && nota === -1;
     const placeholder = type === "loja" ? "Avaliação da loja" : "Avaliação do produto";
 
     async function enviarAvaliacao() {
