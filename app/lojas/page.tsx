@@ -20,6 +20,7 @@ type Categoria = {
     id: number;
     name: string;
     icon_url: string | null;
+    parent_category_id: number | null;
 };
 
 type Estado =
@@ -59,6 +60,9 @@ export default function LojasPage() {
     }
 
     const lojas = estado.status === "ok" ? estado.lojas : [];
+    const categoriasPrincipais = estado.status === "ok"
+        ? estado.categorias.filter((categoria) => categoria.parent_category_id === null)
+        : [];
     const termo = pesquisa.trim().toLowerCase();
     const lojasFiltradas = lojas.filter((loja) => 
         loja.name.toLowerCase().includes(termo) && (categoriasSelecionadas.length === 0 || categoriasSelecionadas.includes(loja.category.name)));
@@ -105,7 +109,7 @@ export default function LojasPage() {
                     <h2 className="text-3xl font-semibold text-black lg:text-4xl">Lojas</h2>
                     <div className="w-full sm:max-w-110">
                         <FiltroLojas
-                            categorias={estado.status === "ok" ? estado.categorias : []}
+                            categorias={categoriasPrincipais}
                             onSelecionadasChange={filtrar}
                         />
                     </div>
