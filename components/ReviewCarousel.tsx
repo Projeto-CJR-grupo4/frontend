@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Stars from "@/components/Stars";
+import Estrelas from "@/components/Estrelas";
 import type { ReviewType } from "@/lib/reviews";
 
 export type ReviewItem = {
@@ -59,7 +59,7 @@ export default function ReviewsCarousel({ title, type, avatar, userName, prefix,
                                 </div>
                             </div>
 
-                            <Stars value={r.rating} />
+                            <Estrelas nota={r.rating} />
                         </div>
 
                         <p className="mt-4 line-clamp-3 font-sans text-base text-gray-600">

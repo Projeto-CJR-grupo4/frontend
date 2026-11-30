@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Estrelas } from "./Estrelas";
+import Estrelas from "@/components/Estrelas";
 import { getReviewsProduct, media, type ReviewStore } from "@/lib/loja";
 
 function fotoDe(url: string | null) {

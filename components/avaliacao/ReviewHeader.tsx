@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Pencil } from 'lucide-react';
-import Stars from '@/components/Stars';
+import Estrelas from "@/components/Estrelas";
 import { avatarUrl } from '@/lib/avatar';
 import { timeAgo } from '@/lib/timeAgo';
 import type { ReviewDetail } from '@/lib/reviews';
@@ -37,7 +37,7 @@ export default function ReviewHeader({ review, canEdit, onEdit }: Props) {
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <Stars value={review.rating} />
+                    <Estrelas nota={review.rating} />
                     {canEdit && (
                         <button
                             type="button"
