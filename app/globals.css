@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #F6F3E4;
   --foreground: #171717;
 }
 
@@ -14,13 +14,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #171717;
     --foreground: #ededed;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: #F6F3E4;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes barra-tempo {
+  from { width: 100%; }
+  to { width: 0%; }
 }
